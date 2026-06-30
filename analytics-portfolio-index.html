@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Melissa Acosta, CPHR — People Analytics, HR Data, Workforce Intelligence, Dashboarding and HR Systems Portfolio." />
+<title>Melissa Acosta · People Analytics & Workforce Intelligence Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --tiber:       #05323A;
+    --sherpa:      #0B4B52;
+    --oceanic:     #185A60;
+    --vintage:     #1E696C;
+    --myrtle:      #2F7B77;
+    --med-green:   #48908C;
+    --cream:       #EFF6F6;
+    --warm-off:    #E0EEEE;
+    --sand:        #C2DCDB;
+    --pale:        #D3EBEA;
+    --dark:        #05323A;
+    --mid:         #185A60;
+    --light-mid:   #1E696C;
+    --white:       #FFFFFF;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'DM Sans', sans-serif;
+    --transition: 0.3s ease;
+  }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { background: var(--cream); color: var(--dark); font-family: var(--sans); font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+  /* ── NAV ── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(239,246,246,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--sand); padding: 0 3rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--dark); letter-spacing: 0.02em; text-decoration: none; }
+  .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+  .nav-links a { font-family: var(--sans); font-size: 0.7rem; font-weight: 400; color: var(--mid); text-decoration: none; letter-spacing: 0.07em; text-transform: uppercase; transition: color var(--transition); white-space: nowrap; }
+  .nav-links a:hover { color: var(--myrtle); }
+  .nav-cta { color: var(--myrtle) !important; border: 1px solid var(--myrtle); padding: 0.4rem 1rem; border-radius: 2px; transition: background var(--transition), color var(--transition) !important; }
+  .nav-cta:hover { background: var(--myrtle) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 64px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 4rem 6rem 5rem; }
+  .hero-eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--myrtle); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--myrtle); }
+  .hero-name { font-family: var(--serif); font-size: clamp(3rem, 5vw, 5.5rem); font-weight: 300; line-height: 1.05; color: var(--dark); margin-bottom: 0.25rem; letter-spacing: -0.01em; }
+  .hero-name em { font-style: italic; color: var(--myrtle); font-weight: 400; }
+  .hero-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 300; color: var(--mid); margin-bottom: 2rem; font-style: italic; }
+  .hero-desc { font-size: 0.95rem; color: var(--mid); max-width: 460px; line-height: 1.8; margin-bottom: 1rem; }
+  .hero-desc.muted { color: var(--light-mid); font-size: 0.88rem; margin-bottom: 2.5rem; }
+  .hero-stats { display: flex; gap: 2rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 500; color: var(--myrtle); line-height: 1; }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--light-mid); font-weight: 400; }
+  .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--white); background: var(--myrtle); padding: 0.85rem 2rem; border-radius: 2px; transition: background var(--transition); }
+  .btn-primary:hover { background: var(--sherpa); }
+  .btn-secondary { font-family: var(--sans); font-size: 0.8rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--mid); border: 1px solid var(--sand); padding: 0.85rem 2rem; border-radius: 2px; transition: border-color var(--transition), color var(--transition); }
+  .btn-secondary:hover { border-color: var(--mid); color: var(--dark); }
+  .hero-right { background: var(--warm-off); display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; top: -80px; right: -80px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--pale) 0%, transparent 70%); opacity: 0.7; }
+  .hero-right::after { content: ''; position: absolute; bottom: 80px; left: 40px; width: 200px; height: 200px; border: 1px solid var(--sand); border-radius: 50%; opacity: 0.5; }
+  .hero-credential-card { position: relative; z-index: 2; margin: 3rem; background: var(--white); border-radius: 6px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(5,50,58,0.08); }
+  .credential-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--myrtle); font-weight: 500; margin-bottom: 1.2rem; }
+  .credential-items { display: flex; flex-direction: column; gap: 1rem; }
+  .credential-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .cred-icon { width: 36px; height: 36px; background: var(--pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.9rem; }
+  .cred-text strong { display: block; font-size: 0.88rem; font-weight: 500; color: var(--dark); line-height: 1.3; }
+  .cred-text span { font-size: 0.78rem; color: var(--mid); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5rem; max-width: 1200px; margin: 0 auto; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 3.5rem; }
+  .section-num { font-family: var(--serif); font-size: 5rem; font-weight: 300; color: var(--sand); line-height: 1; flex-shrink: 0; letter-spacing: -0.02em; }
+  .section-titles { display: flex; flex-direction: column; gap: 0.25rem; }
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--myrtle); font-weight: 500; }
+  .section-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 400; color: var(--dark); line-height: 1.15; }
+  .section-intro { font-size: 0.92rem; color: var(--mid); max-width: 680px; line-height: 1.8; margin-top: -2rem; margin-bottom: 2.5rem; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--warm-off); max-width: 100%; padding: 6rem 0; }
+  #about .inner { max-width: 1200px; margin: 0 auto; padding: 0 5rem; display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
+  .about-text { font-family: var(--serif); font-size: 1.35rem; font-weight: 300; line-height: 1.75; color: var(--dark); }
+  .about-text em { color: var(--myrtle); font-style: italic; }
+  .about-detail { font-family: var(--sans); font-size: 0.9rem; color: var(--mid); line-height: 1.9; margin-top: 2rem; }
+  .creds-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .cred-badge { font-size: 0.75rem; letter-spacing: 0.06em; color: var(--myrtle); border: 1px solid var(--pale); background: var(--pale); border-radius: 2px; padding: 0.35rem 0.9rem; font-weight: 500; }
+
+  /* ── CARDS ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .card { background: var(--white); border: 1px solid var(--sand); border-radius: 6px; padding: 2rem; transition: box-shadow var(--transition), transform var(--transition); position: relative; overflow: hidden; }
+  .card:hover { box-shadow: 0 12px 40px rgba(5,50,58,0.1); transform: translateY(-2px); }
+  .card-tag { display: inline-block; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--myrtle); background: var(--pale); padding: 0.3rem 0.7rem; border-radius: 2px; margin-bottom: 1rem; }
+  .card-tag.featured { background: var(--myrtle); color: var(--white); }
+  .card-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; color: var(--dark); margin-bottom: 0.75rem; line-height: 1.3; }
+  .card-outcome-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--light-mid); font-weight: 500; margin-bottom: 0.4rem; }
+  .card-outcome { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+  .card-metrics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .card-metrics span { font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--myrtle); background: var(--pale); border-radius: 2px; padding: 0.3rem 0.7rem; font-weight: 500; }
+  .card-accent { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--myrtle), var(--med-green)); transform: scaleX(0); transform-origin: left; transition: transform var(--transition); }
+  .card:hover .card-accent { transform: scaleX(1); }
+
+  /* ── DIVIDER ── */
+  .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--sand), transparent); margin: 0 5rem; max-width: calc(100% - 10rem); }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; }
+  .timeline-item { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid var(--sand); }
+  .timeline-item:first-child { border-top: 1px solid var(--sand); }
+  .timeline-org { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--dark); margin-bottom: 0.2rem; }
+  .timeline-loc { font-size: 0.75rem; color: var(--light-mid); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .timeline-years { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--myrtle); font-weight: 500; }
+  .timeline-role { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; color: var(--dark); margin-bottom: 0.75rem; }
+  .timeline-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.8; }
+
+  /* ── SKILLS DARK ── */
+  #skills { background: var(--tiber); max-width: 100%; padding: 6rem 0; }
+  #skills .inner { max-width: 1200px; margin: 0 auto; padding: 0 5rem; }
+  #skills .section-num { color: rgba(72,144,140,0.12); }
+  #skills .section-eyebrow { color: var(--med-green); }
+  #skills .section-title { color: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card { background: rgba(72,144,140,0.08); border: 1px solid rgba(72,144,140,0.2); border-radius: 6px; padding: 2rem; transition: background var(--transition); }
+  .skill-card:hover { background: rgba(72,144,140,0.15); }
+  .skill-icon { font-size: 1.4rem; margin-bottom: 1rem; opacity: 0.8; }
+  .skill-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; color: var(--cream); margin-bottom: 1rem; }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .skill-list li { font-size: 0.82rem; color: rgba(239,246,246,0.6); padding-left: 1rem; position: relative; line-height: 1.5; }
+  .skill-list li::before { content: '—'; position: absolute; left: 0; color: var(--med-green); font-size: 0.7rem; }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid rgba(72,144,140,0.2); }
+  .tool-chip { font-size: 0.75rem; color: rgba(239,246,246,0.5); border: 1px solid rgba(72,144,140,0.25); border-radius: 2px; padding: 0.35rem 0.9rem; letter-spacing: 0.04em; transition: color var(--transition), border-color var(--transition); }
+  .tool-chip:hover { color: var(--cream); border-color: var(--med-green); }
+
+  /* ── CREDENTIALS ── */
+  .cred-group-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--med-green); font-weight: 500; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--sand); }
+  .cred-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+  .cred-card { display: flex; align-items: flex-start; gap: 1rem; background: var(--white); border: 1px solid var(--sand); border-radius: 6px; padding: 1.25rem 1.5rem; transition: box-shadow var(--transition), transform var(--transition); }
+  .cred-card:hover { box-shadow: 0 6px 24px rgba(5,50,58,0.08); transform: translateY(-2px); }
+  .cred-card.highlight { border-color: var(--myrtle); background: linear-gradient(135deg, var(--white) 80%, rgba(47,123,119,0.06)); }
+  .cred-card-icon { font-size: 1.1rem; color: var(--myrtle); flex-shrink: 0; margin-top: 0.1rem; opacity: 0.8; }
+  .cred-card-title { font-family: var(--serif); font-size: 1rem; font-weight: 500; color: var(--dark); line-height: 1.3; }
+  .cred-card-sub { font-size: 0.72rem; color: var(--light-mid); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 400; margin-top: 0.25rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--tiber); color: rgba(239,246,246,0.4); text-align: center; padding: 2.5rem; font-size: 0.78rem; letter-spacing: 0.06em; border-top: 1px solid rgba(72,144,140,0.2); }
+  footer a { color: var(--med-green); text-decoration: none; }
+  footer a:hover { color: var(--cream); }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SKIP LINK / ACCESSIBILITY ── */
+  .skip-link { position: absolute; left: -999px; top: 0; background: var(--myrtle); color: var(--white); padding: 0.75rem 1.25rem; z-index: 200; font-size: 0.8rem; }
+  .skip-link:focus { left: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 2rem; }
+    #about .inner { grid-template-columns: 1fr; gap: 2rem; padding: 0 2rem; }
+    .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    #skills .inner { padding: 0 2rem; }
+    .section-divider { margin: 0 2rem; max-width: calc(100% - 4rem); }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#about">Skip to content</a>
+
+<!-- NAV -->
+<nav id="top">
+  <a class="nav-logo" href="#top">Melissa Acosta</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#workforce">Workforce</a></li>
+    <li><a href="#dashboards">Dashboards</a></li>
+    <li><a href="#listening">Listening</a></li>
+    <li><a href="#compensation">Compensation</a></li>
+    <li><a href="#quality">Data Quality</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="https://www.linkedin.com/in/melissa-acosta-cphr/" target="_blank" rel="noreferrer" class="nav-cta">LinkedIn</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">People Analytics Portfolio</div>
+    <h1 class="hero-name">Melissa<br><em>Acosta</em></h1>
+    <p class="hero-title">People Analytics, HR Data &amp; Workforce Intelligence Leader · CPHR</p>
+    <p class="hero-desc">I translate workforce data, employee listening, HRIS information, compensation trends, and people-process signals into clear decision tools for leaders.</p>
+    <p class="hero-desc muted">This portfolio focuses only on People Analytics, Workforce Intelligence, HR Data Quality, Dashboards, Employee Listening, Compensation Analytics, and HR Systems reporting.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">11+</span><span class="stat-label">Years Experience</span></div>
+      <div class="stat"><span class="stat-num">4+</span><span class="stat-label">Years HR Analytics</span></div>
+      <div class="stat"><span class="stat-num">15K</span><span class="stat-label">Largest Org Environment</span></div>
+      <div class="stat"><span class="stat-num">459</span><span class="stat-label">Roles Standardized</span></div>
+    </div>
+    <div class="hero-links">
+      <a href="#workforce" class="btn-primary">View Analytics Work</a>
+      <a href="https://www.linkedin.com/in/melissa-acosta-cphr/" target="_blank" rel="noreferrer" class="btn-secondary">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-credential-card">
+      <div class="credential-label">Analytics &amp; Systems Background</div>
+      <div class="credential-items">
+        <div class="credential-item">
+          <div class="cred-icon">📊</div>
+          <div class="cred-text">
+            <strong>Workforce Intelligence &amp; Dashboards</strong>
+            <span>Looker Studio · Power BI · Tableau · Google Sheets</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-icon">🎧</div>
+          <div class="cred-text">
+            <strong>Employee Listening Analytics</strong>
+            <span>eNPS · favourability · DEIB themes · action planning</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-icon">🧮</div>
+          <div class="cred-text">
+            <strong>Compensation &amp; Workforce Cost</strong>
+            <span>Compa-ratio · salary bands · job architecture</span>
+          </div>
+        </div>
+        <div class="credential-item">
+          <div class="cred-icon">🗂</div>
+          <div class="cred-text">
+            <strong>HRIS &amp; Data Quality</strong>
+            <span>Rippling · Dayforce · PowerPay · audit &amp; validation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="inner">
+    <div class="fade-in">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <div class="section-num">00</div>
+        <div class="section-titles">
+          <span class="section-eyebrow">About This Work</span>
+          <h2 class="section-title">People Analytics &amp;<br>Workforce Intelligence</h2>
+        </div>
+      </div>
+    </div>
+    <div class="fade-in">
+      <p class="about-text">My analytics work sits at the intersection of <em>HR judgment and data discipline</em>: clarifying the workforce question, validating the data, interpreting patterns in employee lifecycle context, and translating findings into plain-language recommendations leaders can act on.</p>
+      <p class="about-detail">This portfolio focuses only on People Analytics, Workforce Intelligence, HR Data Quality, Dashboards, Employee Listening, Compensation Analytics, and HR Systems reporting — drawn from work at Code for Canada, Immigrant Services Calgary, IFX Networks, and Colsubsidio across Canada and Latin America.</p>
+      <div class="creds-row">
+        <span class="cred-badge">CPHR</span>
+        <span class="cred-badge">I/O Psychology</span>
+        <span class="cred-badge">People Analytics</span>
+        <span class="cred-badge">Workforce Intelligence</span>
+        <span class="cred-badge">Dashboards</span>
+        <span class="cred-badge">HRIS Reporting</span>
+        <span class="cred-badge">Employee Listening</span>
+        <span class="cred-badge">Data Quality</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- WORKFORCE -->
+<section id="workforce">
+  <div class="section-header fade-in">
+    <div class="section-num">01</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Workforce Intelligence</span>
+      <h2 class="section-title">Decision Tools for Leaders</h2>
+    </div>
+  </div>
+  <p class="section-intro fade-in">Dashboards and analytics models translating workforce, headcount, tenure, retention, turnover, promotion, location, and job-level data into practical leadership decisions.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <span class="card-tag featured">★ Featured · Code for Canada</span>
+      <h3 class="card-title">Multi-Year Workforce Intelligence Dashboard</h3>
+      <p class="card-outcome">Built a living workforce database tracking headcount, tenure, job levels, province, salary movement, development use, turnover, retention, hiring rate, and promotion rate.</p>
+      <div class="card-metrics"><span>CEO / Board Reporting</span><span>Employee Lifecycle</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Workforce Planning</span>
+      <h3 class="card-title">Headcount &amp; Capacity Views</h3>
+      <p class="card-outcome">Organized workforce data to help leaders evaluate staffing needs, capacity, role structure, funding sources, project allocation, and future workforce requirements.</p>
+      <div class="card-metrics"><span>Planning Inputs</span><span>Role Data</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Analysis Logic</span>
+      <h3 class="card-title">Assumptions &amp; Methodology</h3>
+      <p class="card-outcome">Documented reporting definitions, data logic, assumptions, process dependencies, and employee lifecycle touchpoints to make analysis repeatable and defensible.</p>
+      <div class="card-metrics"><span>Definitions</span><span>Repeatability</span></div>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DASHBOARDS -->
+<section id="dashboards">
+  <div class="section-header fade-in">
+    <div class="section-num">02</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Dashboards &amp; Reports</span>
+      <h2 class="section-title">Patterns Visible at a Glance</h2>
+    </div>
+  </div>
+  <p class="section-intro fade-in">Practical reporting tools designed to give leaders reliable, privacy-conscious visibility into workforce trends without relying on scattered spreadsheets or one-off requests.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <span class="card-tag">Burnout Risk</span>
+      <h3 class="card-title">PTO &amp; Vacation Utilization Dashboard</h3>
+      <p class="card-outcome">Created an employee-level risk view using HRIS exports, spreadsheet logic, PTO usage, zero-vacation flags, and workload sustainability signals to identify manager follow-up priorities.</p>
+      <div class="card-metrics"><span>Risk Flags</span><span>Manager Review</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Self-Service Insight</span>
+      <h3 class="card-title">HRIS Export Reporting</h3>
+      <p class="card-outcome">Turned HRIS exports into structured dashboards and summary views covering onboarding, time off, benefits, payroll coordination, people costs, and employee movement.</p>
+      <div class="card-metrics"><span>HRIS Data</span><span>Dashboard Design</span></div>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LISTENING -->
+<section id="listening">
+  <div class="section-header fade-in">
+    <div class="section-num">03</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Employee Listening</span>
+      <h2 class="section-title">Organizational Health Reporting</h2>
+    </div>
+  </div>
+  <p class="section-intro fade-in">Listening architecture connecting engagement, psychological safety, leadership effectiveness, workload, benefits, rewards, OH&amp;S, and employee experience into plain-language leadership reports.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <span class="card-tag">15Five Survey Data</span>
+      <h3 class="card-title">Engagement &amp; eNPS Analytics</h3>
+      <p class="card-outcome">Analyzed eNPS, favourability, qualitative comments, DEIB themes, and team-level patterns to convert complex employee feedback into leadership insight and action planning.</p>
+      <div class="card-metrics"><span>eNPS</span><span>Favourability</span><span>Qualitative Themes</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Manager Enablement</span>
+      <h3 class="card-title">Leadership Reports &amp; Action Planning</h3>
+      <p class="card-outcome">Translated listening insights into manager action-planning resources that informed benefits and rewards strategy, leadership development, psychological safety, and OH&amp;S priorities.</p>
+      <div class="card-metrics"><span>Action Planning</span><span>Plain Language</span></div>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- COMPENSATION -->
+<section id="compensation">
+  <div class="section-header fade-in">
+    <div class="section-num">04</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Compensation &amp; Planning</span>
+      <h2 class="section-title">Workforce Cost &amp; Equity Insight</h2>
+    </div>
+  </div>
+  <p class="section-intro fade-in">Compensation and workforce planning tools that connect salary movement, market inputs, internal equity, compa-ratios, job architecture, and workforce cost decisions.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <span class="card-tag">Compensation Analytics</span>
+      <h3 class="card-title">Salary Band &amp; Compa-Ratio Model</h3>
+      <p class="card-outcome">Created analysis files comparing salary movement, compa-ratios, internal equity, market positioning, job levels, pay ranges, and pay transparency considerations.</p>
+      <div class="card-metrics"><span>Compa-Ratio</span><span>Internal Equity</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Finance Partnership</span>
+      <h3 class="card-title">Payroll &amp; Workforce Cost Tracking</h3>
+      <p class="card-outcome">Built tracking models for pay cycles, funding sources, departments, project allocation, benefits costs, and workforce cost visibility for Finance and leadership decisions.</p>
+      <div class="card-metrics"><span>Funding Sources</span><span>Cost Visibility</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Role Architecture</span>
+      <h3 class="card-title">Workforce Structure Inputs</h3>
+      <p class="card-outcome">Connected job levels, competency sublevels, role documentation, and salary structure to strengthen workforce planning and talent decision-making.</p>
+      <div class="card-metrics"><span>Job Levels</span><span>Salary Structure</span></div>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- DATA QUALITY -->
+<section id="quality">
+  <div class="section-header fade-in">
+    <div class="section-num">05</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Data Quality &amp; HRIS</span>
+      <h2 class="section-title">Reliable HR Data Foundations</h2>
+    </div>
+  </div>
+  <p class="section-intro fade-in">HRIS, process, and data quality work that improves confidence in employee records, reporting fields, workflow logic, privacy-conscious access, and leadership reporting.</p>
+  <div class="cards-grid">
+    <div class="card fade-in">
+      <span class="card-tag">Rippling</span>
+      <h3 class="card-title">HRIS Data Workflows</h3>
+      <p class="card-outcome">Managed employee records, onboarding workflows, time-off tracking, benefits administration, payroll coordination, and people reporting data structures.</p>
+      <div class="card-metrics"><span>HRIS Workflows</span><span>Employee Records</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Ceridian Dayforce</span>
+      <h3 class="card-title">Employee File &amp; HRIS Audit</h3>
+      <p class="card-outcome">Audited employee files and HRIS records to identify and resolve offer, compensation, payroll, and employee-record discrepancies that affected data integrity.</p>
+      <div class="card-metrics"><span>Data Audit</span><span>Compliance Readiness</span></div>
+      <div class="card-accent"></div>
+    </div>
+    <div class="card fade-in">
+      <span class="card-tag">Reporting Discipline</span>
+      <h3 class="card-title">Definitions, Validation &amp; Privacy</h3>
+      <p class="card-outcome">Created reporting definitions, validation checks, workflow documentation, and privacy-conscious handling practices for sensitive workforce information.</p>
+      <div class="card-metrics"><span>Data Quality</span><span>Privacy Judgment</span></div>
+      <div class="card-accent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <div class="section-num">06</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Career Experience</span>
+      <h2 class="section-title">Work History</h2>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item fade-in">
+      <div class="timeline-left">
+        <div class="timeline-org">Code for Canada</div>
+        <div class="timeline-loc">Remote, Canada</div>
+        <div class="timeline-years">2022 – 2026</div>
+      </div>
+      <div>
+        <div class="timeline-role">People &amp; Culture Business Partner</div>
+        <div class="timeline-desc">National civic technology nonprofit. Built workforce analytics, employee listening reports, compensation models, HRIS workflows, headcount dashboards, manager enablement resources, and executive-ready people insights across a distributed workforce.</div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-left">
+        <div class="timeline-org">Immigrant Services Calgary</div>
+        <div class="timeline-loc">Calgary, AB</div>
+        <div class="timeline-years">2021 – 2022</div>
+      </div>
+      <div>
+        <div class="timeline-role">HR &amp; Recruitment Coordinator</div>
+        <div class="timeline-desc">Community nonprofit supporting newcomers and refugees. Built HR data audits, Dayforce data quality processes, recruitment tracking, onboarding surveys, and performance management documentation.</div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-left">
+        <div class="timeline-org">IFX Networks</div>
+        <div class="timeline-loc">Latin America · 9 Countries</div>
+        <div class="timeline-years">2018 – 2021</div>
+      </div>
+      <div>
+        <div class="timeline-role">Talent Acquisition &amp; Organizational Development Lead</div>
+        <div class="timeline-desc">Multinational technology company. Designed HR KPIs, regional performance reporting, job architecture, role modernization, succession pipelines, competency frameworks, and leadership development programs across 9 countries.</div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-left">
+        <div class="timeline-org">Colsubsidio</div>
+        <div class="timeline-loc">Bogotá, Colombia</div>
+        <div class="timeline-years">2017 – 2018</div>
+      </div>
+      <div>
+        <div class="timeline-role">Planning &amp; Organizational Design Analyst</div>
+        <div class="timeline-desc">Large social services and compensation fund organization. Standardized 459 roles across 35 departments in a 15,000-employee environment, strengthening role clarity, workforce planning, job architecture, and talent infrastructure.</div>
+      </div>
+    </div>
+    <div class="timeline-item fade-in">
+      <div class="timeline-left">
+        <div class="timeline-org">Independent Practice</div>
+        <div class="timeline-loc">Various Clients, Colombia</div>
+        <div class="timeline-years">2015 – 2017</div>
+      </div>
+      <div>
+        <div class="timeline-role">HR &amp; Organizational Development Consultant</div>
+        <div class="timeline-desc">Delivered HR, organizational development, job description, competency-based interview, performance tool, policy, employee communication, and leadership development consulting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CREDENTIALS -->
+<section id="credentials">
+  <div class="section-header fade-in">
+    <div class="section-num">07</div>
+    <div class="section-titles">
+      <span class="section-eyebrow">Credentials &amp; Tools</span>
+      <h2 class="section-title">Education &amp; Professional Development</h2>
+    </div>
+  </div>
+  <div class="cred-group fade-in">
+    <div class="cred-group-label">Education</div>
+    <div class="cred-cards">
+      <div class="cred-card highlight"><div class="cred-card-icon">◎</div><div><div class="cred-card-title">CPHR Designated</div></div></div>
+      <div class="cred-card highlight"><div class="cred-card-icon">◈</div><div><div class="cred-card-title">BSc Psychology / I-O Psychology</div></div></div>
+      <div class="cred-card highlight"><div class="cred-card-icon">◉</div><div><div class="cred-card-title">Postgraduate Diploma in HR</div></div></div>
+    </div>
+  </div>
+  <div class="cred-group fade-in" style="margin-top:2.5rem;">
+    <div class="cred-group-label">AIHR · Academy for Innovative HR</div>
+    <div class="cred-cards">
+      <div class="cred-card"><div class="cred-card-icon">◇</div><div><div class="cred-card-title">People Analytics</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◌</div><div><div class="cred-card-title">People Data &amp; Business Insights</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◐</div><div><div class="cred-card-title">Digital HR</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◎</div><div><div class="cred-card-title">AI for HR</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◈</div><div><div class="cred-card-title">Strategic HR Business Partnering</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◉</div><div><div class="cred-card-title">Organizational Development</div></div></div>
+      <div class="cred-card"><div class="cred-card-icon">◇</div><div><div class="cred-card-title">DEIB</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYTICS STACK (dark) -->
+<section id="skills">
+  <div class="inner">
+    <div class="section-header fade-in">
+      <div class="section-num">08</div>
+      <div class="section-titles">
+        <span class="section-eyebrow">Systems &amp; Methods</span>
+        <h2 class="section-title" style="color:var(--cream);">Analytics Stack</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">◎</div>
+        <div class="skill-title">Dashboards &amp; BI</div>
+        <ul class="skill-list">
+          <li>Looker Studio</li>
+          <li>Power BI</li>
+          <li>Tableau</li>
+          <li>Microsoft Excel &amp; Google Sheets</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">◈</div>
+        <div class="skill-title">HRIS &amp; Systems</div>
+        <ul class="skill-list">
+          <li>Rippling</li>
+          <li>Ceridian Dayforce</li>
+          <li>Ceridian PowerPay</li>
+          <li>15Five · Breezy HR</li>
+        </ul>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">◇</div>
+        <div class="skill-title">Reporting Discipline</div>
+        <ul class="skill-list">
+          <li>HRIS &amp; ATS exports</li>
+          <li>Dashboard design</li>
+          <li>Data validation</li>
+          <li>Reporting definitions &amp; employee listening</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tools-row">
+      <span class="tool-chip">Microsoft Excel</span>
+      <span class="tool-chip">Google Sheets</span>
+      <span class="tool-chip">Looker Studio</span>
+      <span class="tool-chip">Power BI</span>
+      <span class="tool-chip">Tableau</span>
+      <span class="tool-chip">Rippling</span>
+      <span class="tool-chip">Dayforce</span>
+      <span class="tool-chip">PowerPay</span>
+      <span class="tool-chip">15Five</span>
+      <span class="tool-chip">Breezy HR</span>
+      <span class="tool-chip">Notion</span>
+      <span class="tool-chip">ClickUp</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Melissa Acosta · CPHR · People Analytics, HR Data &amp; Workforce Intelligence Portfolio · Canada &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/melissa-acosta-cphr/" target="_blank" rel="noreferrer">LinkedIn</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  document.querySelectorAll('.cards-grid').forEach(grid => {
+    grid.querySelectorAll('.card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 60}ms`;
+    });
+  });
+</script>
+</body>
+</html>
